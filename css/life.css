@@ -1,0 +1,89 @@
+/* ================= VIDA: escenas, mascota, efectos, mapa ================= */
+body{--bg1:#F7EEDF;--bg2:#E8DAC3;background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--buttercream) 55%,var(--bg2) 100%);transition:background .6s}
+#app{position:relative;z-index:1}
+.cell{border-radius:5px;background:linear-gradient(#FFFDF7,#F1E7D3);box-shadow:0 2px 0 #cdbb98,inset 0 1px 0 #fff}
+.cell.hl{background:linear-gradient(#E9F1F8,#CFE0EE)}
+.cell.sel{background:linear-gradient(#F9D9DA,#F1BFC2)}
+.cell.dn{background:linear-gradient(#F3F8E6,#DCE8C4)}
+.cell.dn.hl{background:linear-gradient(#E4EFCB,#CCDDAA)}
+.cell.bad{background:linear-gradient(#F9DCDC,#F0BFBF)}
+
+.scene{display:block;width:100%;height:100%}
+.fl{animation:flick .22s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg);opacity:.95}to{transform:scale(.88,1.14) rotate(3deg);opacity:1}}
+.tw{animation:tw 2.4s infinite alternate ease-in-out}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+
+.mas{display:block;overflow:visible}
+.mas .mb{transform-box:fill-box;transform-origin:50% 100%;animation:bob 2.8s ease-in-out infinite}
+.mas .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.mas.m-cheer .mb{animation:hop .45s ease-in-out infinite alternate}
+.mas.m-cheer .arm{transform-box:fill-box;transform-origin:50% 90%;animation:wave .35s ease-in-out infinite alternate}
+.mas.m-cheer .al{animation-direction:alternate-reverse}
+.mas.m-sad .mb{animation:none;transform:translateY(2px) rotate(-3deg)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-4px) rotate(1.2deg)}}
+@keyframes hop{from{transform:translateY(0)}to{transform:translateY(-10px)}}
+@keyframes wave{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+#motes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#motes i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle,#FFF3B8 0,#E7C97A 45%,transparent 70%);opacity:0;animation:mote linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}80%{opacity:.5}100%{transform:translate(var(--sw),-105vh);opacity:0}}
+
+/* inicio */
+.herobox{margin:6px 16px 0;position:relative;overflow:hidden;padding:12px 10px 6px}
+.herobox .hb{position:absolute;inset:0;opacity:.6}
+.herobox .hb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(250,245,236,.8),rgba(250,245,236,.1) 65%,rgba(250,245,236,.5))}
+.herobox>*:not(.hb){position:relative}
+.mrow{display:flex;align-items:flex-end;gap:10px;margin-top:2px;padding-left:4px}
+.mrow .mas{flex:none;cursor:pointer}
+.sbub{flex:1;position:relative;background:var(--ivory);border:2px solid #C9A227;border-radius:16px;padding:8px 12px;margin-bottom:26px;font-family:var(--hand);font-size:21px;line-height:1.1;color:var(--wood);box-shadow:0 3px 8px rgba(90,63,49,.2)}
+.sbub::before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:var(--ivory);border-left:2px solid #C9A227;border-bottom:2px solid #C9A227;transform:rotate(45deg)}
+.sbub.in{animation:rise .35s cubic-bezier(.2,.9,.3,1.2)}
+
+/* salones con ilustración */
+.salon{overflow:hidden}
+.sbanner{height:96px;border-radius:10px;overflow:hidden;position:relative;margin-bottom:10px;box-shadow:inset 0 0 0 1px rgba(154,120,44,.4)}
+.sbanner.lk .scene{filter:grayscale(.85) brightness(.9)}
+.sbanner .sov{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 6px;background:linear-gradient(transparent,rgba(40,26,20,.82));color:#FFF6E4;display:flex;align-items:flex-end;gap:8px}
+.sbanner .sov b{font-family:var(--disp);font-size:21px;line-height:1;display:block;color:#FFF6E4}
+.sbanner .sov small{font-size:12px;opacity:.85}
+.sbanner .sov .badge{margin-left:auto;align-self:center}
+.sbanner .lockic{position:absolute;right:10px;top:8px;font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+
+/* mapa de niveles en camino sinuoso */
+.mapbanner{position:relative;height:130px;margin:-12px -16px 0;overflow:hidden}
+.mapbanner .sov{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 8px;background:linear-gradient(transparent,rgba(40,26,20,.85));color:#FFF6E4;display:flex;align-items:flex-end;gap:10px}
+.mapbanner .sov b{font-family:var(--disp);font-size:26px;line-height:1}
+.mapwrap{position:relative;width:100%;margin-top:34px}
+.mapwrap svg.path{position:absolute;inset:0;width:100%;height:100%}
+.lvn{position:absolute;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:var(--disp);font-weight:700;font-size:26px;color:var(--wood)}
+.lvn.done{background:linear-gradient(#F3F8E6,#DCE8C4) padding-box,var(--gilt) border-box}
+.lvn.lock{opacity:.5;filter:grayscale(.8)}
+.lvn.cur{animation:pulse 1.6s infinite}
+.lvn .st{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--gold);text-shadow:0 1px 0 var(--gold-deep);white-space:nowrap;letter-spacing:1px}
+.lvn .mm{position:absolute;top:-60px;left:50%;transform:translateX(-50%);pointer-events:none}
+.lvn .cr{position:absolute;top:-12px;right:-8px;font-size:20px}
+
+/* juego */
+.gbar{position:relative}
+.gbar .gbg{position:absolute;inset:0;opacity:.42;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);z-index:0}
+.gbar>*:not(.gbg){position:relative;z-index:1}
+.grid{perspective:700px}
+.cell.flip{animation:flip .6s ease both}
+@keyframes flip{0%{transform:rotateX(0)}45%{transform:rotateX(90deg) scale(1.1)}100%{transform:rotateX(0)}}
+.gridwrap{position:relative}
+.stamp{position:absolute;left:50%;top:38%;font-size:92px;line-height:1;pointer-events:none;z-index:5;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:stamp 1.25s ease-out forwards}
+@keyframes stamp{0%{transform:translate(-50%,-50%) scale(.2) rotate(-25deg);opacity:0}22%{transform:translate(-50%,-50%) scale(1.25) rotate(6deg);opacity:1}60%{transform:translate(-50%,-56%) scale(1) rotate(0);opacity:1}100%{transform:translate(-50%,-120%) scale(.9);opacity:0}}
+.spk{position:fixed;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none;z-index:45;background:radial-gradient(circle,#FFF6C8 0,#E7C97A 50%,transparent 72%);animation:spk .85s ease-out forwards}
+@keyframes spk{from{transform:translate(0,0) scale(1.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.cluebar{position:relative}
+.pic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#fff,#F1E7D3);border:2.5px solid #C9A227;box-shadow:0 2px 0 var(--gold-deep),inset 0 0 0 2px #fff}
+.pic.pp{animation:pp .4s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pp{from{transform:scale(.5) rotate(-20deg)}to{transform:none}}
+.say{position:absolute;inset:0;border-radius:12px;background:var(--ivory);display:flex;align-items:center;gap:10px;padding:0 14px;font-family:var(--hand);font-size:23px;line-height:1;color:var(--wood);opacity:0;transform:translateY(8px) scale(.98);pointer-events:none;transition:opacity .22s,transform .22s;z-index:3}
+.say.on{opacity:1;transform:none}
+.say .mas{flex:none}
+.whead{height:128px;margin:-20px -18px 6px;position:relative;overflow:hidden;border-radius:12px 12px 0 0}
+.whead .wm{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%)}
+@media (max-height:700px){.pic{width:42px;height:42px;font-size:24px}.sbanner{height:80px}}

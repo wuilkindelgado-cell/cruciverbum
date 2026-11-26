@@ -1,0 +1,41 @@
+/* ============ MODO MIXTO: pistas dentro de la cuadrícula, fichas y duelo ============ */
+.typesw{margin-top:8px}
+.typesw button{font-size:16px;padding:8px 0}
+
+/* casillas de pista (azul "whispy blue" de la paleta) */
+.grid.mix{gap:2px}
+.cell.k{display:flex;flex-direction:column;padding:0;overflow:hidden;background:linear-gradient(#EBF2F9,#CFE0EE);box-shadow:0 2px 0 #9fb8cf,inset 0 1px 0 #fff;font-size:calc(var(--cell)*.5);cursor:pointer}
+.cell.k .cl{flex:1;position:relative;display:grid;place-items:center;min-height:0;line-height:1;text-align:center}
+.cell.k.two .cl{font-size:calc(var(--cell)*.34)}
+.cell.k.two .cl+.cl{border-top:1px solid rgba(90,120,160,.35)}
+.cl .ce{font-size:calc(var(--cell)*.52);filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.cell.k.two .cl .ce{font-size:calc(var(--cell)*.36)}
+.cl .ct2{font-family:var(--body);font-weight:600;font-size:calc(var(--cell)*.2);line-height:1.05;color:var(--wood);padding:1px 2px;word-break:break-word;overflow:hidden;max-height:100%}
+.cl.A::after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);border-left:5px solid var(--gold-deep);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.cl.D::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-top:5px solid var(--gold-deep);border-left:4px solid transparent;border-right:4px solid transparent}
+.cl.act{background:radial-gradient(circle,#F9D9DA,#F1BFC2)}
+.cell.pre{background:linear-gradient(#F4EBD2,#E6D8AE)}
+.cell.pre .ch{color:var(--ink)}
+.cell.moth{background:linear-gradient(#E6E0F0,#CFC6E2)}
+.cell.moth .ch{color:#6f5f95}
+.cell.drop{box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(201,162,39,.8);transform:scale(1.08);z-index:2}
+.cell.shake,.tile.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* fichas de letras */
+.rackwrap{padding:2px 8px calc(10px + var(--safe-b))}
+.rackinfo{text-align:center;font-size:12px;opacity:.7;margin:2px 0 4px}
+.rack{display:flex;gap:7px;justify-content:center;min-height:62px;touch-action:none}
+.tile{width:46px;height:54px;border-radius:11px;background:linear-gradient(#FFEFC4,#EFC672);border:1.5px solid #C9A227;box-shadow:0 4px 0 var(--gold-deep),0 6px 10px rgba(90,63,49,.25);font-family:var(--disp);font-weight:700;font-size:30px;line-height:1;color:var(--wood);touch-action:none;transition:transform .12s}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 var(--gold-deep)}
+.tile.lift{opacity:.25}
+.tile.ghost{position:fixed;pointer-events:none;transform:translate(-50%,-50%) scale(1.2) rotate(-4deg);z-index:80;opacity:.96;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+
+/* marcador de duelo con la Polilla Gris */
+.duel{margin:2px 10px 0;padding:4px 12px;display:flex;align-items:center;justify-content:space-between;font-family:var(--disp);font-weight:700;font-size:18px;color:var(--wood);border-radius:999px}
+.duel b{font-size:24px;color:var(--gold-deep);display:inline-block;min-width:22px;text-align:center}
+.duel .dm{display:grid;place-items:center;height:30px;transform:scale(.9)}
+.duel .dr{color:#6f5f95}.duel .dr b{color:#6f5f95}
+.duelres{margin:8px 0;padding:8px 10px;border-radius:12px;background:#E6E0F0;font-family:var(--disp);font-weight:700;font-size:18px;color:#4d3f73}
+.duelres.w{background:linear-gradient(135deg,#FBEBC0,#F0DA9C);color:var(--wood)}
+@media (max-height:700px){.tile{width:42px;height:48px;font-size:26px}.rack{min-height:54px}}

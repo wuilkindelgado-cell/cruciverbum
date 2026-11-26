@@ -1,0 +1,50 @@
+/* ============ HISTORIA: escenas con diálogo, reliquias y diario ============ */
+#story{position:fixed;inset:0;z-index:70;background:#1c1410;display:flex;flex-direction:column;animation:fade .3s;color:#FFF6E4}
+#story[hidden]{display:none}
+.st-bg{position:absolute;inset:0;overflow:hidden}
+.st-bg .scene{width:100%;height:100%;transform:scale(1.45) translateY(-4%);filter:saturate(1.1)}
+.st-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,12,8,.5),rgba(20,12,8,.05) 32%,rgba(20,12,8,.88))}
+.st-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(12px + var(--safe-t)) 14px 0}
+.st-kick{font-family:var(--disp);font-weight:600;font-size:16px;letter-spacing:.4px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.st-skip{padding:7px 13px;border-radius:99px;background:rgba(0,0,0,.45);color:#FFF6E4;font-size:13px;border:1px solid rgba(255,255,255,.25)}
+.st-stage{position:relative;z-index:2;flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;min-height:0}
+.st-actor{animation:rise .35s cubic-bezier(.2,.9,.3,1.2);filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+.st-actor.p{font-size:116px;line-height:1;animation:rise .35s,moth 1.6s ease-in-out infinite .35s;filter:grayscale(1) brightness(.75) drop-shadow(0 0 14px rgba(200,200,255,.45))}
+.st-actor.p.gold{filter:sepia(1) saturate(3) brightness(1.1) drop-shadow(0 0 18px rgba(255,215,100,.8))}
+.st-actor.c{font-size:112px;line-height:1;animation:rise .35s,codex 3s ease-in-out infinite .35s;filter:drop-shadow(0 0 22px rgba(255,220,130,.7))}
+@keyframes moth{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-12px) scaleX(.82)}}
+@keyframes codex{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-8px)}}
+.st-box{position:relative;z-index:2;margin:0 14px calc(18px + var(--safe-b));padding:20px 16px 18px;min-height:150px;color:var(--wood)}
+.st-who{position:absolute;top:-15px;left:16px;padding:3px 15px;border-radius:99px;background:var(--gilt);font-family:var(--disp);font-weight:700;font-size:17px;color:var(--wood);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.st-txt{font-family:var(--body);font-size:17px;line-height:1.5;margin-top:4px;min-height:76px}
+.st-txt.n{font-style:italic;font-family:var(--disp);font-weight:500;font-size:20.5px}
+.st-txt.p{font-style:italic;color:#5b5670}
+.st-txt.c{font-family:var(--disp);font-weight:600;font-size:20px;color:#6b4a1d}
+.st-next{position:absolute;right:16px;bottom:8px;font-size:18px;color:var(--gold-deep);animation:blinkc 1s infinite}
+@keyframes blinkc{0%,100%{opacity:.2;transform:translateY(0)}50%{opacity:1;transform:translateY(3px)}}
+.st-card{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;animation:fade .6s}
+.st-card small{font-family:var(--disp);font-size:22px;letter-spacing:3px;text-transform:uppercase;color:#F0DA9C;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.st-card h2{font-family:var(--script);font-weight:400;font-size:54px;line-height:1.05;margin:6px 0 0;color:#FFF6E4;text-shadow:0 3px 10px rgba(0,0,0,.75)}
+.st-card i{display:block;width:120px;height:3px;margin:14px auto 0;background:var(--gilt);border-radius:3px}
+.st-relic{position:relative;z-index:2;margin:auto 18px;padding:22px 18px 18px;text-align:center;color:var(--wood);animation:rise .45s cubic-bezier(.2,.9,.3,1.2)}
+.st-relic .rk{font-family:var(--disp);font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep)}
+.st-relic .re{font-size:92px;line-height:1.1;margin:6px 0;filter:drop-shadow(0 0 18px rgba(255,215,100,.9));animation:codex 3s ease-in-out infinite}
+.st-relic h3{font-family:var(--disp);font-size:30px;margin:0;line-height:1.05}
+.st-relic .rd{margin:6px 0;font-size:15px;opacity:.85}
+.st-relic .rp{margin:10px 0 2px;padding:9px 10px;border-radius:12px;background:var(--shelf);font-family:var(--disp);font-size:21px;font-weight:700;color:#6b4a1d}
+.st-relic .rp small{display:block;font-family:var(--body);font-size:13px;font-weight:400;opacity:.8;margin-top:2px}
+
+/* diario del libro */
+.drow{padding:12px 14px;margin-bottom:10px}
+.drow .dh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.drow .dh b{font-family:var(--disp);font-size:19px;color:var(--wood);flex:1;line-height:1.05}
+.drow .dh .re{font-size:28px}
+.drow .dh .re.off{filter:grayscale(1);opacity:.35}
+.dbtns{display:flex;gap:6px}
+.dbtns button{flex:1;padding:8px 4px;border-radius:10px;background:var(--shelf);border:1px solid var(--shadow);font-size:13px;font-weight:600}
+.dbtns button:disabled{opacity:.4}
+.dbtns button:not(:disabled):active{background:var(--rose)}
+.relics{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 14px}
+.relics .rs{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:30px;text-align:center}
+.relics .rs.off{filter:grayscale(1) brightness(.9);opacity:.35}
+.dsum{font-family:var(--hand);font-size:22px;line-height:1.1;margin:0 0 12px;color:var(--wood)}
